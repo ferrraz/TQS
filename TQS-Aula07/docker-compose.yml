@@ -1,0 +1,13 @@
+services:
+  cobertura:
+    build: .
+    volumes:
+      - .:/app
+    working_dir: /app
+    entrypoint:
+      - php
+      - -d
+      - pcov.enabled=1
+      - /usr/local/bin/phpunit
+    command:
+      - --coverage-text
